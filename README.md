@@ -45,9 +45,9 @@ The **U.S. 401(k) & workplace retirement plan administration market** is estimat
 
 ## 🔓 Open-Source GitHub Projects
 
-*Sorted by GitHub stars descending — most popular first. Each badge links to the repo's stargazers page.*
+*Sorted by GitHub_Stars descending — most popular first. Each badge links to the repo's stargazers page.*
 
-| # | Project | Stars | Description | Language | License | Link |
+| # | Project | GitHub_Stars | Description | Language | License | Link |
 |---|---------|-------|-------------|----------|---------|------|
 | 1 | **QuantLib** | [![QuantLib Stars](https://img.shields.io/github/stars/lballabio/QuantLib?style=social&color=white)](https://github.com/lballabio/QuantLib/stargazers) | Premier open-source C++/Python quantitative finance library for fixed-income valuation, yield-curve modeling, annuity pricing, and actuarial retirement cash-flow projections. | C++ / Python | BSD-3-Clause | [lballabio/QuantLib](https://github.com/lballabio/QuantLib) |
 | 2 | **TigerBeetle** | [![TigerBeetle Stars](https://img.shields.io/github/stars/tigerbeetle/tigerbeetle?style=social&color=white)](https://github.com/tigerbeetle/tigerbeetle/stargazers) | High-performance, mission-critical financial accounting database delivering strict double-entry immutability and high-throughput clearing for payroll contribution batches. | Zig / Go | Apache-2.0 | [tigerbeetle/tigerbeetle](https://github.com/tigerbeetle/tigerbeetle) |
@@ -92,7 +92,7 @@ Contributions welcome! 🎉 Open a PR to add/update entries. Please keep descrip
 1. **Fork** the repository
 2. **Create** a feature branch (`git checkout -b add-new-platform`)
 3. **Add** your entry to the appropriate table (SaaS or Open-Source)
-4. **Sort** by the relevant column (company size for SaaS, stars for Open-Source)
+4. **Sort** by the relevant column (company size for SaaS, GitHub_Stars for Open-Source)
 5. **Submit** a Pull Request
 
 ---
