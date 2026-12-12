@@ -178,12 +178,12 @@
   <g filter="url(#textGlow)">
     <!-- Main Title -->
     <text x="600" y="135" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" fill="url(#titleGradient)" letter-spacing="-0.5px">
-      Awesome Retirement & 401(k) Administration
+      Awesome Retirement &amp; 401(k) Administration
     </text>
     
     <!-- Subtitle -->
     <text x="600" y="190" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="400" fill="url(#subtitleGradient)" letter-spacing="0.5px" opacity="0.95">
-      Curated SaaS Platforms • Open-Source Tools • Payroll Integration • Compliance & Vesting
+      Curated SaaS Platforms • Open-Source Tools • Payroll Integration • Compliance &amp; Vesting
     </text>
     
     <!-- Badge row -->
