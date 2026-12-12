@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <!-- Gradient for background -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1e293b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for title text -->
+    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for subtitle -->
+    <linearGradient id="subtitleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#a5b4fc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Animated gradient for flowing particles -->
+    <linearGradient id="particleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0.6" />
+      <stop offset="50%" style="stop-color:#6366f1;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:0.6" />
+    </linearGradient>
+    
+    <!-- Glow filter for text -->
+    <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    
+    <!-- Soft glow for particles -->
+    <filter id="particleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    
+    <!-- Radial gradient for orbiting elements -->
+    <radialGradient id="orbitGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="300" fill="url(#bgGradient)" />
+  
+  <!-- Subtle grid pattern -->
+  <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+    <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#334155" stroke-width="0.5" opacity="0.3" />
+  </pattern>
+  <rect width="1200" height="300" fill="url(#grid)" />
+  
+  <!-- Animated floating particles (CSS animation) -->
+  <style>
+    @keyframes floatUp {
+      0% { transform: translateY(300px) translateX(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-50px) translateX(var(--dx)); opacity: 0; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; r: 3; }
+      50% { opacity: 0.8; r: 6; }
+    }
+    @keyframes orbit {
+      0% { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    .particle { animation: floatUp 20s linear infinite; filter: url(#particleGlow); }
+    .pulse-circle { animation: pulse 3s ease-in-out infinite; }
+    .orbit-ring { animation: orbit 20s linear infinite; transform-origin: 600px 150px; }
+    .shimmer-line { animation: shimmer 3s ease-in-out infinite; }
+  </style>
+  
+  <!-- Floating particles (using SVG animate for broader compatibility) -->
+  <g class="particles" filter="url(#particleGlow)">
+    <!-- Particle 1 -->
+    <circle cx="100" cy="300" r="4" fill="url(#particleGradient)" opacity="0.6">
+      <animate attributeName="cy" from="300" to="-20" dur="18s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="cx" from="100" to="150" dur="18s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" />
+      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.9;1" dur="18s" repeatCount="indefinite" calcMode="linear" />
+    </circle>
+    <!-- Particle 2 -->
+    <circle cx="300" cy="300" r="3" fill="#22d3ee" opacity="0.5">
+      <animate attributeName="cy" from="300" to="-20" dur="22s" repeatCount="indefinite" calcMode="linear" begin="2s" />
+      <animate attributeName="cx" from="300" to="250" dur="22s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="2s" />
+      <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.1;0.9;1" dur="22s" repeatCount="indefinite" calcMode="linear" begin="2s" />
+    </circle>
+    <!-- Particle 3 -->
+    <circle cx="500" cy="300" r="5" fill="#fbbf24" opacity="0.7">
+      <animate attributeName="cy" from="300" to="-20" dur="16s" repeatCount="indefinite" calcMode="linear" begin="4s" />
+      <animate attributeName="cx" from="500" to="550" dur="16s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="4s" />
+      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.9;1" dur="16s" repeatCount="indefinite" calcMode="linear" begin="4s" />
+    </circle>
+    <!-- Particle 4 -->
+    <circle cx="700" cy="300" r="3" fill="#a5b4fc" opacity="0.5">
+      <animate attributeName="cy" from="300" to="-20" dur="20s" repeatCount="indefinite" calcMode="linear" begin="1s" />
+      <animate attributeName="cx" from="700" to="650" dur="20s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="1s" />
+      <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.1;0.9;1" dur="20s" repeatCount="indefinite" calcMode="linear" begin="1s" />
+    </circle>
+    <!-- Particle 5 -->
+    <circle cx="900" cy="300" r="4" fill="#f59e0b" opacity="0.6">
+      <animate attributeName="cy" from="300" to="-20" dur="19s" repeatCount="indefinite" calcMode="linear" begin="3s" />
+      <animate attributeName="cx" from="900" to="950" dur="19s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="3s" />
+      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.9;1" dur="19s" repeatCount="indefinite" calcMode="linear" begin="3s" />
+    </circle>
+    <!-- Particle 6 -->
+    <circle cx="1100" cy="300" r="2" fill="#6366f1" opacity="0.4">
+      <animate attributeName="cy" from="300" to="-20" dur="24s" repeatCount="indefinite" calcMode="linear" begin="5s" />
+      <animate attributeName="cx" from="1100" to="1050" dur="24s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="5s" />
+      <animate attributeName="opacity" values="0;0.4;0.4;0" keyTimes="0;0.1;0.9;1" dur="24s" repeatCount="indefinite" calcMode="linear" begin="5s" />
+    </circle>
+    <!-- Particle 7 -->
+    <circle cx="200" cy="300" r="3" fill="#22d3ee" opacity="0.5">
+      <animate attributeName="cy" from="300" to="-20" dur="21s" repeatCount="indefinite" calcMode="linear" begin="6s" />
+      <animate attributeName="cx" from="200" to="250" dur="21s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="6s" />
+      <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.1;0.9;1" dur="21s" repeatCount="indefinite" calcMode="linear" begin="6s" />
+    </circle>
+    <!-- Particle 8 -->
+    <circle cx="800" cy="300" r="4" fill="#fbbf24" opacity="0.6">
+      <animate attributeName="cy" from="300" to="-20" dur="17s" repeatCount="indefinite" calcMode="linear" begin="7s" />
+      <animate attributeName="cx" from="800" to="750" dur="17s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="7s" />
+      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.9;1" dur="17s" repeatCount="indefinite" calcMode="linear" begin="7s" />
+    </circle>
+    <!-- Particle 9 -->
+    <circle cx="400" cy="300" r="3" fill="#a5b4fc" opacity="0.5">
+      <animate attributeName="cy" from="300" to="-20" dur="23s" repeatCount="indefinite" calcMode="linear" begin="8s" />
+      <animate attributeName="cx" from="400" to="450" dur="23s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="8s" />
+      <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.1;0.9;1" dur="23s" repeatCount="indefinite" calcMode="linear" begin="8s" />
+    </circle>
+    <!-- Particle 10 -->
+    <circle cx="1000" cy="300" r="4" fill="#f59e0b" opacity="0.6">
+      <animate attributeName="cy" from="300" to="-20" dur="15s" repeatCount="indefinite" calcMode="linear" begin="9s" />
+      <animate attributeName="cx" from="1000" to="950" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" begin="9s" />
+      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.9;1" dur="15s" repeatCount="indefinite" calcMode="linear" begin="9s" />
+    </circle>
+  </g>
+  
+  <!-- Orbiting rings around center -->
+  <g class="orbits" transform="translate(600,150)" opacity="0.15">
+    <circle class="orbit-ring" r="100" fill="none" stroke="url(#orbitGradient)" stroke-width="1">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite" />
+    </circle>
+    <circle class="orbit-ring" r="140" fill="none" stroke="url(#orbitGradient)" stroke-width="0.5" style="animation-delay: -10s; animation-duration: 40s;">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="40s" repeatCount="indefinite" />
+    </circle>
+    <circle class="orbit-ring" r="180" fill="none" stroke="url(#orbitGradient)" stroke-width="0.5" style="animation-delay: -20s; animation-duration: 50s;">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="50s" repeatCount="indefinite" />
+    </circle>
+  </g>
+  
+  <!-- Central glowing orb -->
+  <circle cx="600" cy="150" r="60" fill="url(#orbitGradient)" opacity="0.08" filter="url(#particleGlow)">
+    <animate attributeName="r" values="60;70;60" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" />
+    <animate attributeName="opacity" values="0.08;0.15;0.08" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1" />
+  </circle>
+  
+  <!-- Shimmer line across top -->
+  <line x1="-200" y1="20" x2="1400" y2="20" stroke="url(#titleGradient)" stroke-width="1" opacity="0.3" class="shimmer-line" />
+  <line x1="-200" y1="280" x2="1400" y2="280" stroke="url(#subtitleGradient)" stroke-width="1" opacity="0.2" class="shimmer-line" style="animation-delay: 1.5s;" />
+  
+  <!-- Foreground content - Title and Subtitle (always on top) -->
+  <g filter="url(#textGlow)">
+    <!-- Main Title -->
+    <text x="600" y="135" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" fill="url(#titleGradient)" letter-spacing="-0.5px">
+      Awesome Retirement & 401(k) Administration
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="600" y="190" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="400" fill="url(#subtitleGradient)" letter-spacing="0.5px" opacity="0.95">
+      Curated SaaS Platforms • Open-Source Tools • Payroll Integration • Compliance & Vesting
+    </text>
+    
+    <!-- Badge row -->
+    <g transform="translate(600, 230)">
+      <!-- Badge 1 -->
+      <rect x="-280" y="-12" width="120" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.9" />
+      <text x="-220" y="3" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#fbbf24" letter-spacing="0.3px">🏆 Curated List</text>
+      
+      <!-- Badge 2 -->
+      <rect x="-150" y="-12" width="100" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.9" />
+      <text x="-100" y="3" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#22d3ee" letter-spacing="0.3px">📊 10+ Platforms</text>
+      
+      <!-- Badge 3 -->
+      <rect x="-40" y="-12" width="110" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.9" />
+      <text x="15" y="3" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#a5b4fc" letter-spacing="0.3px">🔓 Open Source</text>
+      
+      <!-- Badge 4 -->
+      <rect x="70" y="-12" width="110" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.9" />
+      <text x="125" y="3" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#f59e0b" letter-spacing="0.3px">⚡ Payroll Sync</text>
+      
+      <!-- Badge 5 -->
+      <rect x="190" y="-12" width="100" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" opacity="0.9" />
+      <text x="240" y="3" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#6366f1" letter-spacing="0.3px">✅ ERISA/IRS</text>
+    </g>
+  </g>
+  
+  <!-- Decorative corner accents -->
+  <g opacity="0.15" fill="none" stroke="#fbbf24" stroke-width="2">
+    <!-- Top-left -->
+    <path d="M 40 40 L 40 80 M 40 40 L 80 40" />
+    <!-- Top-right -->
+    <path d="M 1160 40 L 1120 40 M 1160 40 L 1160 80" />
+    <!-- Bottom-left -->
+    <path d="M 40 260 L 40 220 M 40 260 L 80 260" />
+    <!-- Bottom-right -->
+    <path d="M 1160 260 L 1120 260 M 1160 260 L 1160 220" />
+  </g>
+  
+  <!-- Version/date badge -->
+  <g transform="translate(1100, 20)" opacity="0.6">
+    <rect x="0" y="0" width="80" height="20" rx="10" fill="#1e293b" stroke="#334155" stroke-width="0.5" />
+    <text x="40" y="14" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#94a3b8">Dec 2026</text>
+  </g>
+</svg>
